@@ -53,3 +53,10 @@ Pour mettre à jour : recopier `site-web/` dans ce dossier (sans `_proto.html`),
 - Le 15/11/2026, le site n'apparaissait dans aucune recherche (même « site:lecontinentstore.github.io ») : pas encore indexé. Rien ne le bloque (pas de « noindex »), le titre, la description et la fiche « magasin » (schema.org) sont bons.
 - Ajoutés : `robots.txt` et `sitemap.xml` (à recopier avec le reste à la prochaine mise en ligne). Mettre à jour `lastmod` dans `sitemap.xml` à chaque grosse mise à jour.
 - À faire par Patrick : Google Search Console (ajouter le site, vérifier avec la balise meta, envoyer `sitemap.xml`, « Demander l'indexation »), puis fiche Google Business Profile du magasin avec le lien du site.
+
+## Visible sur les IA (ChatGPT, Claude, Perplexity) · 19/11/2026
+- Les robots des IA lisent la page **sans faire tourner `app.js`** : le catalogue de l'accueil leur est invisible. D'où `maillots.html` (tout le catalogue en HTML simple), `llms.txt` (fiche du magasin pour les IA) et `robots.txt` qui leur ouvre le site.
+- FAQ de l'accueil : questions que les gens posent aux IA (« Où acheter un maillot de foot africain à Paris ? », prix, flocage à Paris, maillots 2026, liste des clubs, lien vers `maillots.html`). Elle est recopiée en données structurées (schema.org `FAQPage`) entre `<!-- FAQ-IA:debut -->` et `<!-- FAQ-IA:fin -->` (ne pas écrire à la main entre ces marqueurs) et à la fin de `llms.txt`.
+- **Après chaque changement de `produits.js` ou de la FAQ** : `node clients/continent-store/scripts/catalogue_statique.js` (refait `maillots.html`, `llms.txt`, `sitemap.xml` et la FAQ structurée), puis mise en ligne comme d'habitude.
+- Le champ `region` de `produits.js` sert à ranger `maillots.html` (le site lui-même ne s'en sert pas).
+- Reste à faire par Patrick : Bing Webmaster Tools (import depuis la Search Console), fiche Google Business Profile, Apple Business Connect, avis clients.

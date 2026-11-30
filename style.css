@@ -728,3 +728,9 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .viewer-price s:empty { display: none; }
 .tab-promo { color: #ff5a5f; }
 .tab-promo.is-on { background: #e0262b; color: #fff; }
+
+/* Black Friday (affiché par app.js jusqu'au 7 décembre 2026) */
+.bf-bandeau { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem .7rem; margin: 0 auto 1.2rem; padding: .55rem 1.1rem; border: 1px solid var(--gold); border-radius: 999px; background: rgba(0,0,0,.72); color: #fff; font-size: clamp(.8rem, 2.6vw, .95rem); font-weight: 700; letter-spacing: .02em; }
+.bf-bandeau[hidden] { display: none; }
+.bf-bandeau b { color: #000; background: var(--gold); padding: .12rem .55rem; border-radius: 999px; text-transform: uppercase; letter-spacing: .08em; font-size: .8em; }
+.toggle em s { opacity: .6; margin-right: .25em; }

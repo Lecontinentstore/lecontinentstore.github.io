@@ -22,7 +22,7 @@
     'RD Congo': 'congolais congo rdc kinshasa leopards zaire', 'Algérie': 'algerien algerie dz fennecs',
     'Allemagne': 'allemand germany deutschland mannschaft', 'Angleterre': 'anglais england three lions',
     'Real Madrid': 'real madrid merengue rmcf blanco', 'PSG': 'paris saint germain psg paris', 'Marseille': 'om olympique marseille marseillais',
-    'Liverpool': 'reds lfc', 'Arsenal': 'gunners', 'Bayern Munich': 'bayern munich munchen fcb', 'Barça': 'barca barcelone barcelona blaugrana',
+    'Liverpool': 'reds lfc', 'Arsenal': 'gunners', 'Chelsea': 'blues cfc londres london', 'Bayern Munich': 'bayern munich munchen fcb', 'Barça': 'barca barcelone barcelona blaugrana',
     'Manchester United': 'manchester united man utd mu red devils', 'Manchester City': 'manchester city man city citizens skyblues', 'Lyon': 'ol olympique lyonnais lyonnais', 'Paris FC': 'pfc paris fc',
     'Santos': 'santos neymar', 'AC Milan': 'milan rossoneri',
     'Bénin': 'benin beninois ecureuils', 'Gabon': 'gabonais pantheres', 'Nigeria': 'nigerian super eagles naija',

@@ -1,10 +1,20 @@
 (() => {
   const WA = '33751221206';
-  const PRIX = 35, FLOC = 15;
+  const PRIX = 35, FLOC_PRIX = 15;
+  // Black Friday : flocage offert jusqu'au dimanche 7 décembre 2026 inclus (heure de Paris).
+  // Le 8 au matin, tout revient tout seul à 15 € (bandeau caché, prix normal) : rien à toucher.
+  const BF = Date.now() < Date.parse('2026-12-08T00:00:00+01:00');
+  const FLOC = BF ? 0 : FLOC_PRIX;
   const root = document.documentElement;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+  if (BF) {
+    root.classList.add('bf');
+    $$('.bf-bandeau').forEach(el => { el.hidden = false; });
+    const k = $('#flocage .kicker'); if (k) k.textContent = 'Black Friday · flocage offert';
+    const e = $('#v-floc') && $('#v-floc').parentElement.querySelector('em'); if (e) e.innerHTML = '<s>+15 €</s> offert';
+  }
   const fin = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasGsap = !!window.gsap;
@@ -26,7 +36,7 @@
     'Nigeria': ['#008751', '#ffffff', '#008751'], 'Belgique': ['#000000', '#fdda24', '#ef3340'], 'Corée du Sud': ['#cd2e3a', '#0047a0', '#ffffff'],
     'Palestine': ['#000000', '#149954', '#e4312b'], 'Burkina Faso': ['#ef2b2d', '#009e49', '#fcd116'], 'Ghana': ['#ce1126', '#fcd116', '#006b3f'], 'Angleterre': ['#ffffff', '#cf081f', '#1d2b6b'],
     // clubs
-    'Real Madrid': ['#ffffff', '#febe10', '#00529f'], 'PSG': ['#004170', '#da291c', '#ffffff'], 'Arsenal': ['#ef0107', '#ffffff', '#063672'],
+    'Real Madrid': ['#ffffff', '#febe10', '#00529f'], 'PSG': ['#004170', '#da291c', '#ffffff'], 'Arsenal': ['#ef0107', '#ffffff', '#063672'], 'Chelsea': ['#034694', '#dba111', '#ffffff'],
     'Marseille': ['#2faee0', '#ffffff', '#0b2a4a'], 'Liverpool': ['#c8102e', '#00b2a9', '#f6eb61'], 'Bayern Munich': ['#dc052d', '#0066b2', '#ffffff'],
     'Barça': ['#a50044', '#004d98', '#edbb00'], 'Manchester United': ['#da291c', '#fbe122', '#000000'], 'Manchester City': ['#6cabdd', '#ffffff', '#1c2c5b'], 'Lyon': ['#14387f', '#da0812', '#ffffff'],
     'Paris FC': ['#1b2a4a', '#7db3e3', '#ffffff'], 'Santos': ['#ffffff', '#111111', '#ffffff'], 'AC Milan': ['#fb090b', '#111111', '#ffffff'],
@@ -344,10 +354,10 @@
     $('#v-floc-fields').hidden = !floc;
     const total = prix(courant) + (floc ? FLOC : 0);
     $('#v-total').textContent = total;
-    $('#v-avant').textContent = courant.promo ? `${avant(courant) + (floc ? FLOC : 0)} €` : '';
+    $('#v-avant').textContent = courant.promo || (BF && floc) ? `${avant(courant) + (floc ? FLOC_PRIX : 0)} €` : '';
     const nom = $('#v-nom').value.trim().toUpperCase(), num = $('#v-num').value.replace(/\D/g, '');
     let msg = `Bonjour Le Continent Store 👋\nJe voudrais le maillot ${courant.pays} ${courant.version}\nTaille : ${taille}`;
-    if (floc) msg += `\nFlocage : ${nom || '(nom)'} ${num || '(numéro)'}`;
+    if (floc) msg += `\nFlocage : ${nom || '(nom)'} ${num || '(numéro)'}${BF ? ' (offert, Black Friday)' : ''}`;
     msg += modeRecup === 'boutique' ? `\nRetrait en boutique (45 rue du Château d'Eau) : ${$('#v-jour').value}, ${$('#v-heure').value}` : `\nLivraison gratuite (je donne mon adresse)`;
     msg += `\nTotal : ${total} €\nC'est disponible ?`;
     $('#v-send').href = waLink(msg);
@@ -504,7 +514,7 @@
   const valeurs = () => ({ nom: ($('#f-nom').value.trim() || 'TON NOM').toUpperCase(), num: $('#f-num').value.replace(/\D/g, '').slice(0, 3) || '10' });
   function majFloc(nouveau) {
     const { nom, num } = valeurs();
-    $('#f-send').href = waLink(`Bonjour ! Je veux le maillot ${fp.pays} ${fp.version} floqué ${nom} ${num} (35 € + 15 €), à récupérer en boutique. C'est possible ?`);
+    $('#f-send').href = waLink(`Bonjour ! Je veux le maillot ${fp.pays} ${fp.version} floqué ${nom} ${num} (${BF ? '35 €, flocage offert Black Friday' : '35 € + 15 €'}), à récupérer en boutique. C'est possible ?`);
     const en3d = EN3D.includes(fp.img);
     $('#floc-canvas').hidden = !en3d; $('#floc-2d').hidden = en3d;
     $('#floc-mode').textContent = en3d ? '3D · glisse pour tourner' : 'Aperçu du dos · police officielle';

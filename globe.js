@@ -14,7 +14,7 @@ const PAYS = {
   'Corée du Sud': [36.5, 127.9], 'Palestine': [31.9, 35.2], 'Burkina Faso': [12.4, -1.6], 'Ghana': [7.9, -1.0],
   // clubs : sur leur ville (légèrement décalés quand deux clubs partagent la même)
   'PSG': [48.86, 2.35], 'Paris FC': [48.6, 2.0], 'Marseille': [43.3, 5.4], 'Lyon': [45.76, 4.84],
-  'Real Madrid': [40.45, -3.69], 'Barça': [41.38, 2.12], 'Arsenal': [51.55, -0.1], 'Liverpool': [53.4, -2.98],
+  'Real Madrid': [40.45, -3.69], 'Barça': [41.38, 2.12], 'Arsenal': [51.55, -0.1], 'Chelsea': [51.48, -0.19], 'Liverpool': [53.4, -2.98],
   'Manchester United': [53.46, -2.29], 'Manchester City': [53.8, -1.9], 'Bayern Munich': [48.14, 11.58],
   'AC Milan': [45.47, 9.19], 'Santos': [-23.96, -46.33],
 };
