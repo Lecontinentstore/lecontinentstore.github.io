@@ -90,7 +90,7 @@ def main():
         assert f"{parts.scheme}://{parts.netloc}" == ORIGIN and not parts.query and not parts.fragment, url
         assert parts.path != "/index.html", url
         routes.append(parts.path)
-    expected_root = {"/" if p.name == "index.html" else "/" + p.name for p in ROOT.glob("*.html") if p.name != "404.html" and not VERIFY.fullmatch(p.name)}
+    expected_root = {"/" if p.name == "index.html" else "/" + p.name for p in ROOT.glob("*.html") if p.name != "404.html" and not p.name.startswith("_") and not VERIFY.fullmatch(p.name)}  # _proto.html : brouillon
     expected_products = {"/maillots/" + p.name for p in (ROOT / "maillots").glob("*.html")}
     assert set(routes) == expected_root | expected_products, set(routes) ^ (expected_root | expected_products)
     robots = get("/robots.txt", {"text/plain"}).decode("utf-8")

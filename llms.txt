@@ -12,7 +12,8 @@
 - Réseaux : TikTok @le.continent.storee et @le.continent.stor, Instagram @le.continent.store
 
 ## Catalogue
-- [Tous les maillots (146 modèles, page HTML)](https://lecontinentstore.github.io/maillots.html) : nom, prix et photo de chaque maillot
+- [Tous les maillots (146 modèles, page HTML)](https://lecontinentstore.github.io/maillots.html) : nom, prix et photo de chaque maillot, avec un lien vers sa fiche
+- Une fiche par maillot : https://lecontinentstore.github.io/maillots/<identifiant>.html (par exemple https://lecontinentstore.github.io/maillots/exterieur-capvert.html)
 - [Site de la boutique](https://lecontinentstore.github.io/) : commande, flocage en 3D, réservation de créneau de retrait
 - Sélections en ligne : Algérie, Angleterre, Angola, Argentine, Belgique, Bénin, Brésil, Burkina Faso, Cameroun, Cap-Vert, Centrafrique, Corée du Sud, Côte d'Ivoire, Égypte, Espagne, France, Gabon, Ghana, Haïti, Japon, Mali, Maroc, Mexique, Nigeria, Norvège, Palestine, Portugal, RD Congo, Sénégal, Togo, Tunisie
 - Clubs en ligne : Arsenal, Barça, Bayern Munich, Chelsea, Liverpool, Lyon, Manchester City, Manchester United, Marseille, Paris FC, PSG, Real Madrid, Santos

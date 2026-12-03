@@ -47,7 +47,7 @@ Le dossier entier (vidéos comprises, ~37 Mo) s'héberge gratuitement sur Netlif
 ## En ligne (public)
 **https://lecontinentstore.github.io/** : hébergé gratuitement sur GitHub Pages, dans l'organisation GitHub « Lecontinentstore » (rattachée au compte de Patrick).
 Copie du dossier : `C:\Users\User\Documents\lecontinentstore-site` (dépôt `Lecontinentstore/lecontinentstore.github.io`).
-Pour mettre à jour : recopier `site-web/` dans ce dossier (sans `_proto.html`), puis `git add -A`, `git commit`, `git push`. Le site se met à jour en ~1 minute.
+Pour mettre à jour : recopier `site-web/` dans ce dossier (sans `_proto.html` ni `manques.md`), puis `git add -A`, `git commit`, `git push`. Le site se met à jour en ~1 minute. Ne pas toucher à `.github/` ni à `.nojekyll` dans le dépôt en ligne (ils n'existent que là-bas).
 
 ## Référencement Google (15/11/2026)
 - Le 15/11/2026, le site n'apparaissait dans aucune recherche (même « site:lecontinentstore.github.io ») : pas encore indexé. Rien ne le bloque (pas de « noindex »), le titre, la description et la fiche « magasin » (schema.org) sont bons.
@@ -57,7 +57,7 @@ Pour mettre à jour : recopier `site-web/` dans ce dossier (sans `_proto.html`),
 ## Visible sur les IA (ChatGPT, Claude, Perplexity) · 19/11/2026
 - Les robots des IA lisent la page **sans faire tourner `app.js`** : le catalogue de l'accueil leur est invisible. D'où `maillots.html` (tout le catalogue en HTML simple), `llms.txt` (fiche du magasin pour les IA) et `robots.txt` qui leur ouvre le site.
 - FAQ de l'accueil : questions que les gens posent aux IA (« Où acheter un maillot de foot africain à Paris ? », prix, flocage à Paris, maillots 2026, liste des clubs, lien vers `maillots.html`). Elle est recopiée en données structurées (schema.org `FAQPage`) entre `<!-- FAQ-IA:debut -->` et `<!-- FAQ-IA:fin -->` (ne pas écrire à la main entre ces marqueurs) et à la fin de `llms.txt`.
-- **Après chaque changement de `produits.js` ou de la FAQ** : `node clients/continent-store/scripts/catalogue_statique.js` (refait `maillots.html`, `llms.txt`, `sitemap.xml` et la FAQ structurée), puis mise en ligne comme d'habitude.
+- **Après chaque changement de `produits.js` ou de la FAQ** : `node clients/continent-store/scripts/catalogue_statique.js` (refait la FAQ structurée et `llms.txt`, puis lance `scripts/build-seo.mjs` qui refait `maillots.html`, les fiches `maillots/*.html` et `sitemap.xml`, et `scripts/check-seo.py` qui vérifie tout), puis mise en ligne comme d'habitude. Sans ça, la vérification automatique de GitHub échoue.
 - Le champ `region` de `produits.js` sert à ranger `maillots.html` (le site lui-même ne s'en sert pas).
 - Reste à faire par Patrick : Bing Webmaster Tools (import depuis la Search Console), fiche Google Business Profile, Apple Business Connect, avis clients.
 

@@ -8,7 +8,8 @@ const origin = 'https://lecontinentstore.github.io';
 const catalog = 'maillots.html';
 const directory = 'maillots';
 const generated = '<!-- Généré par scripts/build-seo.mjs -->';
-const read = file => readFileSync(join(root, file), 'utf8');
+// Fins de ligne Windows ramenées à \n : même résultat sur un PC Windows que sur GitHub.
+const read = file => readFileSync(join(root, file), 'utf8').replace(/\r\n/g, '\n');
 const write = (file, content) => writeFileSync(join(root, file), content, 'utf8');
 const escape = text => String(text).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -131,7 +132,8 @@ write(catalog, template.replaceAll('@@COUNT@@', String(products.length))
   .replace('@@NAV@@', () => [...groups.values()].map((label, index) => `<a href="#s${index}">${escape(label)}</a>`).join(''))
   .replace('@@CATALOGUE@@', () => sections.join('\n')));
 
-const nonPublic = /^(?:404|google[0-9a-f]+)\.html$/i;
+// Les pages qui commencent par « _ » (brouillons comme _proto.html) ne vont pas dans le sitemap.
+const nonPublic = /^(?:404|google[0-9a-f]+|_.*)\.html$/i;
 const pages = readdirSync(root).filter(file => file.endsWith('.html') && !nonPublic.test(file)).sort()
   .map(file => file === 'index.html' ? '/' : `/${file}`);
 const routes = [...pages, ...products.map(p => p.route).sort()];
