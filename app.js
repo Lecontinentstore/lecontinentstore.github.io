@@ -257,7 +257,7 @@
     grid.innerHTML = list.map(p => {
       const [a, b] = coul(p.pays);
       const pret = VIGNETTES.get(p.img);
-      return `<article class="card" data-i="${PRODUITS.indexOf(p)}" style="--k1:${a};--k2:${b}" tabindex="0" aria-label="${p.pays} ${p.version}, 35 euros">
+      return `<article class="card" data-i="${PRODUITS.indexOf(p)}" style="--k1:${a};--k2:${b}" tabindex="0" aria-label="${p.pays} ${p.version}, ${prix(p)} euros">
         <div class="card-media">
           ${badge(p)}${sans3D(p) ? '' : '<span class="card-play" aria-hidden="true">3D</span>'}
           <img src="${pret || img(p)}" ${pret ? 'class="is-3d"' : ''} data-v="${p.img}" alt="Maillot ${p.pays} ${p.version}" loading="lazy">
@@ -633,5 +633,10 @@
     });
     gsap.to('.foot-word', { xPercent: -8, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom', scrub: true } });
     addEventListener('load', () => ScrollTrigger.refresh());
+  }
+  const maillot = new URLSearchParams(location.search).get('maillot');
+  if (maillot) {
+    const produit = PRODUITS.find(p => p.img === maillot);
+    if (produit) ouvrir(produit);
   }
 })();

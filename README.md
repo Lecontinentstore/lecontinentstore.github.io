@@ -51,7 +51,7 @@ Pour mettre à jour : recopier `site-web/` dans ce dossier (sans `_proto.html`),
 
 ## Référencement Google (15/11/2026)
 - Le 15/11/2026, le site n'apparaissait dans aucune recherche (même « site:lecontinentstore.github.io ») : pas encore indexé. Rien ne le bloque (pas de « noindex »), le titre, la description et la fiche « magasin » (schema.org) sont bons.
-- Ajoutés : `robots.txt` et `sitemap.xml` (à recopier avec le reste à la prochaine mise en ligne). Mettre à jour `lastmod` dans `sitemap.xml` à chaque grosse mise à jour.
+- Ajoutés : `robots.txt` et `sitemap.xml` (à recopier avec le reste à la prochaine mise en ligne). Le sitemap est désormais généré par le script décrit ci-dessous.
 - À faire par Patrick : Google Search Console (ajouter le site, vérifier avec la balise meta, envoyer `sitemap.xml`, « Demander l'indexation »), puis fiche Google Business Profile du magasin avec le lien du site.
 
 ## Visible sur les IA (ChatGPT, Claude, Perplexity) · 19/11/2026
@@ -60,3 +60,36 @@ Pour mettre à jour : recopier `site-web/` dans ce dossier (sans `_proto.html`),
 - **Après chaque changement de `produits.js` ou de la FAQ** : `node clients/continent-store/scripts/catalogue_statique.js` (refait `maillots.html`, `llms.txt`, `sitemap.xml` et la FAQ structurée), puis mise en ligne comme d'habitude.
 - Le champ `region` de `produits.js` sert à ranger `maillots.html` (le site lui-même ne s'en sert pas).
 - Reste à faire par Patrick : Bing Webmaster Tools (import depuis la Search Console), fiche Google Business Profile, Apple Business Connect, avis clients.
+
+## Catalogue statique et indexation Google
+
+Le domaine canonique est [lecontinentstore.github.io](https://lecontinentstore.github.io/).
+Les identifiants `img` de `produits.js` servent aussi d’URL pérennes
+(`/maillots/<identifiant>.html`). Conserver ces identifiants quand une photo ou un prix change.
+Ajouter le produit et sa photo au catalogue habituel. Le générateur utilise les
+tarifs du catalogue, promotions comprises. Le stock se confirme auprès de la boutique.
+
+```sh
+node scripts/build-seo.mjs
+python3 scripts/check-seo.py
+python3 -m http.server 8766 --bind 127.0.0.1
+```
+
+Dans un autre terminal, exécuter `python3 scripts/check-seo.py --base http://127.0.0.1:8766`
+pour vérifier les réponses HTTP. Pour ajouter une page publique, créer le fichier HTML
+à la racine, lui donner une URL canonique sur ce domaine et la relier depuis le site.
+Le prochain build l’ajoutera au sitemap. Les fichiers de vérification Google restent
+publiés et hors sitemap.
+
+La branche `main` publie actuellement les fichiers suivis à la racine. Dans ce mode,
+inclure les fichiers générés (`maillots.html`, `maillots/`, `sitemap.xml`) dans le
+commit. La CI vérifie leur reproductibilité. Pour publier automatiquement leur
+génération à chaque push, un administrateur peut choisir **Settings → Pages →
+Source → GitHub Actions**. Le workflow `pages-seo.yml` génère, vérifie et déploie
+alors le site statique. Aucun serveur Node.js n’est nécessaire en production.
+
+Après publication, vérifier avec
+`python3 scripts/check-seo.py --base https://lecontinentstore.github.io`.
+Dans la propriété de préfixe d’URL correspondante de Google Search Console,
+soumettre `sitemap.xml`, puis inspecter la racine, `maillots.html` et les fiches
+prioritaires. Le rapport Page indexation reste la référence pour l’état d’indexation.
