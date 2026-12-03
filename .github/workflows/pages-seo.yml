@@ -1,0 +1,66 @@
+name: Génération et contrôle SEO
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      source: ${{ steps.source.outputs.type }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - id: source
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'Lecontinentstore/lecontinentstore.github.io'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" >> "$GITHUB_OUTPUT"
+      - name: Générer le catalogue et le sitemap
+        run: node scripts/build-seo.mjs
+      - name: Vérifier HTML, XML, liens internes et URL canoniques
+        run: python3 scripts/check-seo.py
+      - name: Vérifier les fichiers statiques publiés depuis la branche
+        if: steps.source.outputs.type != 'workflow'
+        run: test -z "$(git status --porcelain -- maillots.html maillots sitemap.xml)"
+      - name: Préparer le site GitHub Pages
+        if: steps.source.outputs.type == 'workflow'
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          git archive HEAD | tar -xf - -C "$RUNNER_TEMP/site"
+          rm -r "$RUNNER_TEMP/site/maillots" "$RUNNER_TEMP/site/.github" "$RUNNER_TEMP/site/scripts"
+          cp -R maillots maillots.html sitemap.xml "$RUNNER_TEMP/site/"
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.source.outputs.type == 'workflow'
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: check
+    if: needs.check.outputs.source == 'workflow'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
