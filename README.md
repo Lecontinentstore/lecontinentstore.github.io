@@ -45,7 +45,7 @@ Le dossier entier (vidéos comprises, ~37 Mo) s'héberge gratuitement sur Netlif
 - Frais, délais de livraison et moyens de paiement.
 
 ## En ligne (public)
-**https://lecontinentstore.github.io/** : hébergé gratuitement sur GitHub Pages, dans l'organisation GitHub « Lecontinentstore » (rattachée au compte de Patrick).
+**https://lecontinentstore.com/** : hébergé gratuitement sur GitHub Pages, dans l'organisation GitHub « Lecontinentstore » (rattachée au compte de Patrick).
 Copie du dossier : `C:\Users\User\Documents\lecontinentstore-site` (dépôt `Lecontinentstore/lecontinentstore.github.io`).
 Pour mettre à jour : recopier `site-web/` dans ce dossier (sans `_proto.html` ni `manques.md`), puis `git add -A`, `git commit`, `git push`. Le site se met à jour en ~1 minute. Ne pas toucher à `.github/` ni à `.nojekyll` dans le dépôt en ligne (ils n'existent que là-bas).
 
@@ -63,7 +63,7 @@ Pour mettre à jour : recopier `site-web/` dans ce dossier (sans `_proto.html` n
 
 ## Catalogue statique et indexation Google
 
-Le domaine canonique est [lecontinentstore.github.io](https://lecontinentstore.github.io/).
+Le domaine canonique est [lecontinentstore.com](https://lecontinentstore.com/).
 Les identifiants `img` de `produits.js` servent aussi d’URL pérennes
 (`/maillots/<identifiant>.html`). Conserver ces identifiants quand une photo ou un prix change.
 Ajouter le produit et sa photo au catalogue habituel. Le générateur utilise les
@@ -89,7 +89,7 @@ Source → GitHub Actions**. Le workflow `pages-seo.yml` génère, vérifie et d
 alors le site statique. Aucun serveur Node.js n’est nécessaire en production.
 
 Après publication, vérifier avec
-`python3 scripts/check-seo.py --base https://lecontinentstore.github.io`.
+`python3 scripts/check-seo.py --base https://lecontinentstore.com`.
 Dans la propriété de préfixe d’URL correspondante de Google Search Console,
 soumettre `sitemap.xml`, puis inspecter la racine, `maillots.html` et les fiches
 prioritaires. Le rapport Page indexation reste la référence pour l’état d’indexation.

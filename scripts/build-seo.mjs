@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const origin = 'https://lecontinentstore.github.io';
+const origin = 'https://lecontinentstore.com';
 const catalog = 'maillots.html';
 const directory = 'maillots';
 const generated = '<!-- Généré par scripts/build-seo.mjs -->';

@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lecontinentstore.github.io/sitemap.xml
+Sitemap: https://lecontinentstore.com/sitemap.xml
