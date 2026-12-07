@@ -356,6 +356,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 /* crédit du modèle 3D (licence CC BY) */
 .foot-credit { margin-top: 1.2rem; font-size: .72rem; opacity: .45; line-height: 1.5; }
 .foot-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.foot-tiktok { display: inline-flex; align-items: center; gap: .4rem; min-height: 28px; color: var(--dim); font-size: .75rem; }
+.foot-tiktok svg { flex: none; }
+.foot-tiktok:hover, .foot-tiktok:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 
 /* showroom en vraies photos (la 3D est gardée seulement pour le flocage) */
 .sr-photo, .sr-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .5s; }
