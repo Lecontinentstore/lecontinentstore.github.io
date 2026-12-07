@@ -9,7 +9,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener
 import xml.etree.ElementTree as ET
 
-ORIGIN = "https://lecontinentstore.github.io"
+ORIGIN = "https://lecontinentstore.com"
 ROOT = Path(__file__).resolve().parent.parent
 NAMESPACE = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 VERIFY = re.compile(r"google[0-9a-f]+\.html$", re.I)
