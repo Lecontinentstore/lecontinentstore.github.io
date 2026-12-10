@@ -189,6 +189,7 @@
     if (filtreType === 'selection') return !p.cat;
     if (filtreType === 'club') return p.cat === 'club';
     if (filtreType === 'promo') return !!p.promo;
+    if (filtreType === 'veste') return p.cat === 'veste';
     return t.includes(filtreType);
   };
   // tailles bébé / enfant : signalées sur le maillot adulte correspondant
@@ -199,6 +200,7 @@
     if (t.includes('bebe')) return '<span class="card-badge">Bébé</span>';
     if (t.includes('enfant')) return '<span class="card-badge">Enfant</span>';
     if (t.includes('retro')) return '<span class="card-badge">Rétro</span>';
+    if (p.cat === 'veste') return '<span class="card-badge">Veste</span>';
     if (p.cat === 'club') return '<span class="card-badge">Club</span>';
     if (p.top) return '<span class="card-badge gold">Top ventes</span>';
     if (t.includes('special')) return '<span class="card-badge">Édition spéciale</span>';
@@ -252,7 +254,7 @@
     const vp = $('#voir-plus');
     vp.hidden = !court || tous.length <= 8;
     vp.textContent = `Voir les ${tous.length - 8} autres maillots`;
-    $('#count').textContent = `${tous.length} maillot${tous.length > 1 ? 's' : ''}`;
+    $('#count').textContent = `${tous.length} ${filtreType === 'veste' ? 'veste' : 'maillot'}${tous.length > 1 ? 's' : ''}`;
     if (res && !res.length) { grid.innerHTML = vide(qCat); return; }
     grid.innerHTML = list.map(p => {
       const [a, b] = coul(p.pays);
@@ -260,7 +262,7 @@
       return `<article class="card" data-i="${PRODUITS.indexOf(p)}" style="--k1:${a};--k2:${b}" tabindex="0" aria-label="${p.pays} ${p.version}, ${prix(p)} euros">
         <div class="card-media">
           ${badge(p)}${sans3D(p) ? '' : '<span class="card-play" aria-hidden="true">3D</span>'}
-          <img src="${pret || img(p)}" ${pret ? 'class="is-3d"' : ''} data-v="${p.img}" alt="Maillot ${p.pays} ${p.version}" loading="lazy">
+          <img src="${pret || img(p)}" ${pret ? 'class="is-3d"' : ''} data-v="${p.img}" alt="${p.cat === 'veste' ? '' : 'Maillot '}${p.pays} ${p.version}" loading="lazy">
           <video muted loop playsinline preload="none" data-src="${vid(p)}"></video>
         </div>
         <div class="card-body">
@@ -356,7 +358,7 @@
     $('#v-total').textContent = total;
     $('#v-avant').textContent = courant.promo || (BF && floc) ? `${avant(courant) + (floc ? FLOC_PRIX : 0)} €` : '';
     const nom = $('#v-nom').value.trim().toUpperCase(), num = $('#v-num').value.replace(/\D/g, '');
-    let msg = `Bonjour Le Continent Store 👋\nJe voudrais le maillot ${courant.pays} ${courant.version}\nTaille : ${taille}`;
+    let msg = `Bonjour Le Continent Store 👋\nJe voudrais ${courant.cat === 'veste' ? `la ${courant.version.replace(/^Veste/, 'veste')} ${courant.pays}` : `le maillot ${courant.pays} ${courant.version}`}\nTaille : ${taille}`;
     if (floc) msg += `\nFlocage : ${nom || '(nom)'} ${num || '(numéro)'}${BF ? ' (offert, Black Friday)' : ''}`;
     msg += modeRecup === 'boutique' ? `\nRetrait en boutique (45 rue du Château d'Eau) : ${$('#v-jour').value}, ${$('#v-heure').value}` : `\nLivraison gratuite (je donne mon adresse)`;
     msg += `\nTotal : ${total} €\nC'est disponible ?`;
@@ -430,7 +432,8 @@
     $('#v-age').innerHTML = fam.map(x => `<button class="size${x === p ? ' is-on' : ''}" role="radio" aria-checked="${x === p}" data-i="${PRODUITS.indexOf(x)}">${nomVersion(x)} · ${prix(x)} €</button>`).join('');
     const t = p.tags || [];
     const pt = p.petits || [];
-    const tailles = p.cat === 'enfant' ? ['4 ans', '6 ans', '8 ans', '10 ans', '12 ans', '14 ans']
+    const tailles = p.cat === 'veste' ? ['XS', 'S', 'M', 'L', 'XL', 'XXL']
+      : p.cat === 'enfant' ? ['4 ans', '6 ans', '8 ans', '10 ans', '12 ans', '14 ans']
       : p.cat === 'bebe' ? ['0-3 mois', '3-6 mois', '6-12 mois', '12-18 mois', '18-24 mois']
       : ['S', 'M', 'L', 'XL', 'XXL']
       .concat(pt.includes('enfant') ? ['4 ans', '6 ans', '8 ans', '10 ans', '12 ans', '14 ans'] : [])
@@ -447,6 +450,7 @@
     // la photo reste affichée tant que la vidéo ne joue pas (et pour les maillots sans vidéo)
     $('#v-photo').src = img(p); vm.classList.remove('has-video', 'voit-dos');
     $('#v-floc').checked = false; $('#v-nom').value = ''; $('#v-num').value = '';
+    $('#v-floc-choix').hidden = p.cat === 'veste';   // pas de flocage sur les vestes
     viewer.hidden = false;
     const en3D = window.Jersey3D && !sans3D(p);
     $('.viewer-switch').hidden = !en3D;

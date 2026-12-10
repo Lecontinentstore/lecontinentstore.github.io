@@ -71,7 +71,7 @@ function demarrer() {
 
   // points des pays dont on a des maillots
   const parPays = {};
-  (window.PRODUITS || []).forEach(p => { (parPays[p.pays] = parPays[p.pays] || []).push(p); });
+  (window.PRODUITS || []).filter(p => p.cat !== 'veste').forEach(p => { (parPays[p.pays] = parPays[p.pays] || []).push(p); });   // les vestes restent dans leur rubrique
   const tache = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 64;
     const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);

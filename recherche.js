@@ -32,7 +32,7 @@
   };
   const MOTS = {
     domicile: 'home dom maison', exterieur: 'away ext', special: 'speciale edition', retro: 'vintage ancien 98 1998',
-    manches: 'longues ml manche', bebe: 'baby body', debardeur: 'debardeur tank top sans manches', enfant: 'kids kid junior ensemble kit gamin', club: 'clubs',
+    manches: 'longues ml manche', bebe: 'baby body', debardeur: 'debardeur tank top sans manches', enfant: 'kids kid junior ensemble kit gamin', club: 'clubs', veste: 'vestes jacket coupe-vent coupe vent manteau blouson k-way kway capuche survetement',
   };
 
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -72,7 +72,7 @@
   const index = new Map();
   const motsDe = p => {
     if (index.has(p)) return index.get(p);
-    let t = `${p.pays} ${p.version} ${AUTRES_NOMS[p.pays] || ''} ${(p.tags || []).join(' ')} ${(p.petits || []).join(' ')}`;
+    let t = `${p.pays} ${p.version} ${AUTRES_NOMS[p.pays] || ''} ${(p.tags || []).join(' ')} ${(p.petits || []).join(' ')} ${p.cat === 'veste' ? 'veste' : ''}`;
     t = norm(t);
     for (const [k, v] of Object.entries(MOTS)) if (t.includes(k)) t += ' ' + v;
     const mots = [...new Set(t.split(' ').filter(Boolean))];

@@ -28,7 +28,7 @@ if (!Number.isFinite(standardPrice)) throw new Error('Prix standard introuvable 
 const groups = new Map([
   ['afrique', "Sélections d’Afrique"], ['europe', "Sélections d’Europe"],
   ['ameriques', 'Sélections des Amériques'], ['asie', 'Sélections d’Asie et du Moyen-Orient'],
-  ['club', 'Clubs'], ['retro', 'Maillots rétro'],
+  ['club', 'Clubs'], ['retro', 'Maillots rétro'], ['veste', 'Vestes'],
   ['enfant', 'Ensembles enfant (4 à 14 ans)'], ['bebe', 'Bodys bébé (0 à 24 mois)'],
 ]);
 const names = { enfant: 'Ensemble enfant', bebe: 'Body bébé' };
@@ -43,10 +43,13 @@ const products = catalogue.map(product => {
   const group = cat || region;
   const price = promo || prix || standardPrice;
   if (!groups.has(group) || !pays || !Number.isFinite(price) || price <= 0) throw new Error(`Données invalides : ${img}`);
-  const name = [names[cat] || 'Maillot', pays, version].filter(Boolean).join(' ');
+  // vestes : « Veste Brésil rose » (la version commence déjà par « Veste »)
+  const name = cat === 'veste' ? `Veste ${pays} ${version.replace(/^Veste /, '')}`
+    : [names[cat] || 'Maillot', pays, version].filter(Boolean).join(' ');
   const description = desc || `${name}, dans le rayon « ${groups.get(group)} » du Continent Store à Paris 10e. Contactez la boutique pour connaître les tailles disponibles.`;
   const route = `/${directory}/${img}.html`;
-  const message = `Bonjour, je veux le ${name.charAt(0).toLowerCase()}${name.slice(1)} (${euros(price)}). Il est disponible ?`;
+  const message = cat === 'veste' ? `Bonjour, je veux la ${name.charAt(0).toLowerCase()}${name.slice(1)} (${euros(price)}). Elle est disponible ?`
+    : `Bonjour, je veux le ${name.charAt(0).toLowerCase()}${name.slice(1)} (${euros(price)}). Il est disponible ?`;
   return {
     img, group, name, description, hasDescription: Boolean(desc), image, route, price, promo,
     normalPrice: prix || standardPrice, special: tags.includes('special'),

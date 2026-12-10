@@ -1,7 +1,7 @@
 // Catalogue du site. Pour ajouter un maillot : mettre la photo (WebP 4:5) dans img/maillots/
 // et ajouter une ligne ici. region : afrique | ameriques | europe | asie
 // tags possibles : bebe, enfant, special, retro. top = parmi les plus vus sur TikTok.
-// cat : club | retro | enfant | bebe (sans cat = sélection nationale) ; prix : si différent de 35 €.
+// cat : club | retro | veste | enfant | bebe (sans cat = sélection nationale) ; prix : si différent de 35 €.
 window.PRODUITS = [
   { img: 'exterieur-capvert', pays: 'Cap-Vert', version: 'Extérieur', drapeau: '🇨🇻', region: 'afrique', top: true, base: '#eee5d9' , patron: 1, txt: '#1d2f7a' , photo: 1 },
   { img: 'domicile-capvert', pays: 'Cap-Vert', version: 'Domicile', drapeau: '🇨🇻', region: 'afrique', base: '#49557b' , patron: 1, txt: '#f2f2f2' , photo: 1 },
@@ -45,7 +45,9 @@ window.PRODUITS = [
   { img: 'exterieur-espagne', pays: 'Espagne', version: 'Extérieur', drapeau: '🇪🇸', region: 'europe', base: '#f6eed3' , photo: 1 },
   { img: 'espagne-euro-2024', pays: 'Espagne', version: 'Euro 2024 · 1 étoile', drapeau: '🇪🇸', region: 'europe', promo: 15, photo: 1, video: 0 },
   { img: 'exterieur-norvege-black', pays: 'Norvège', version: 'Extérieur black', drapeau: '🇳🇴', region: 'europe', tags: ['special'], base: '#4b4d4f' , photo: 1 },
+  { img: 'domicile-norvege-2026', pays: 'Norvège', version: 'Domicile 2026', drapeau: '🇳🇴', region: 'europe', base: '#c8102e', photo: 1, desc: "Le maillot rouge de la Norvège pour la Coupe du monde 2026, avec la croix bleu marine et blanche du drapeau sur la poitrine. Celui d'Haaland." },
   { img: 'japon-edition-manga', pays: 'Japon', version: 'Édition manga', drapeau: '🇯🇵', region: 'asie', tags: ['special'], base: '#eaeaef' , photo: 3 },
+  { img: 'japon-edition-sakura', pays: 'Japon', version: 'Édition sakura', drapeau: '🇯🇵', region: 'asie', tags: ['special'], base: '#efecee', photo: 1, desc: "Le maillot blanc du Japon en édition spéciale : branches de cerisier en fleur roses et grand hibou bleu sur fond de lune, col et bandes roses." },
   // --- ajoutés depuis « Aussi en boutique »
   { img: 'aussi-senegal-black', pays: 'Sénégal', version: 'Édition black · 1 étoile', region: 'afrique', tags: ['special'], promo: 15, photo: 1 },
   { img: 'aussi-rdc-domicile', pays: 'RD Congo', version: 'Domicile', region: 'afrique', photo: 1 },
@@ -129,6 +131,11 @@ window.PRODUITS = [
   { img: 'retro-ronaldo-bresil', pays: 'Brésil', version: 'Rétro 2002 Ronaldo', region: 'club', cat: 'retro', prix: 50, tags: ['retro'], photo: 1, video: 0 },
   { img: 'retro-henry-arsenal', pays: 'Arsenal', version: 'Rétro 2004 Henry', region: 'club', cat: 'retro', prix: 50, tags: ['retro'], promo: 15, photo: 1, video: 0 },
   { img: 'retro-raul-real', pays: 'Real Madrid', version: 'Rétro 2002 Raúl', region: 'club', cat: 'retro', prix: 50, tags: ['retro'], photo: 1, video: 0 },
+  // Vestes du Brésil (coupe-vent à capuche, tailles XS à XXL), 60 € (prix confirmé par Patrick le 10/12/2026).
+  { img: 'veste-bresil-rose', pays: 'Brésil', version: 'Veste rose', region: 'ameriques', cat: 'veste', prix: 60, base: '#d99a92', photo: 1, desc: "La veste coupe-vent rose du Brésil, à capuche et zip, écusson CBF sur le cœur et sponsors Itaú et Vivo en bleu." },
+  { img: 'veste-bresil-bleue', pays: 'Brésil', version: 'Veste bleu marine', region: 'ameriques', cat: 'veste', prix: 60, base: '#1d3a5f', photo: 1, desc: "La veste coupe-vent bleu marine du Brésil, à capuche et zip, logos jaunes Itaú et Nike et touches orange sur les manches." },
+  { img: 'veste-bresil-beige', pays: 'Brésil', version: 'Veste beige', region: 'ameriques', cat: 'veste', prix: 60, base: '#e6dcc6', photo: 1, desc: "La veste coupe-vent beige du Brésil, à capuche et zip, écusson CBF et sponsors Itaú et Vivo en bleu." },
+  { img: 'veste-bresil-noire-jordan', pays: 'Brésil', version: 'Veste noire × Jordan', region: 'ameriques', cat: 'veste', prix: 60, base: '#1c1c1e', photo: 1, desc: "La veste coupe-vent noire Brésil × Jordan, à capuche et zip, logo Jumpman jaune, écusson CBF et touches orange sur les manches." },
   { img: 'body-bebe-senegal', pays: 'Sénégal', version: 'Body bébé extérieur 2026', region: 'enfants', cat: 'bebe', prix: 25, photo: 2, desc: "Le body extérieur vert du Sénégal, avec le lion sur le cœur et les liserés jaunes. Pour supporter les Lions dès le berceau." },
   { img: 'body-bebe-cote-divoire', pays: "Côte d'Ivoire", version: 'Body bébé domicile 2026', region: 'enfants', cat: 'bebe', prix: 25, photo: 2, adulte: 'domicile-cote-divoire', desc: "Le body orange des Éléphants, motif camouflage et liserés verts, comme le maillot des grands." },
   { img: 'body-bebe-algerie', pays: 'Algérie', version: 'Body bébé extérieur 2026', region: 'enfants', cat: 'bebe', prix: 25, photo: 2, desc: "Le body blanc des Fennecs avec ses liserés verts, version Coupe du monde 2026." },
@@ -143,8 +150,8 @@ window.PRODUITS = [
   { img: 'enfant-congo', pays: 'RD Congo', version: 'Ensemble enfant', region: 'enfants', cat: 'enfant', prix: 30, photo: 1, video: 0 },
   { img: 'enfant-senegal', pays: 'Sénégal', version: 'Ensemble enfant', region: 'enfants', cat: 'enfant', prix: 30, photo: 1, video: 0 },
   { img: 'enfant-mali', pays: 'Mali', version: 'Ensemble enfant', region: 'enfants', cat: 'enfant', prix: 30, photo: 1, video: 0, adulte: 'domicile-mali' },
-  { img: 'enfant-cote-divoire', pays: "Côte d'Ivoire", version: 'Ensemble enfant', region: 'enfants', cat: 'enfant', prix: 30, photo: 1, video: 0, adulte: 'domicile-cote-divoire' },
-  { img: 'enfant-maroc', pays: 'Maroc', version: 'Ensemble enfant', region: 'enfants', cat: 'enfant', prix: 30, photo: 1, video: 0, adulte: 'domicile-maroc' },
+  { img: 'enfant-cote-divoire', pays: "Côte d'Ivoire", version: 'Ensemble enfant domicile 2026', region: 'enfants', cat: 'enfant', prix: 30, photo: 2, desc: "L'ensemble domicile orange des Éléphants, motif tacheté et touches vertes, maillot et short assortis.", adulte: 'domicile-cote-divoire' },
+  { img: 'enfant-maroc', pays: 'Maroc', version: 'Ensemble enfant domicile 2026', region: 'enfants', cat: 'enfant', prix: 30, photo: 2, desc: "L'ensemble domicile rouge et vert du Maroc, floqué HAKIMI 2, avec le short vert.", adulte: 'domicile-maroc' },
   { img: 'enfant-algerie', pays: 'Algérie', version: 'Ensemble enfant', region: 'enfants', cat: 'enfant', prix: 30, photo: 1, video: 0 },
   { img: 'enfant-psg', pays: 'PSG', version: 'Ensemble enfant', region: 'enfants', cat: 'enfant', prix: 30, photo: 1, video: 0, adulte: 'psg-domicile-2026' },
   { img: 'enfant-real', pays: 'Real Madrid', version: 'Ensemble enfant', region: 'enfants', cat: 'enfant', prix: 30, photo: 1, video: 0, adulte: 'real-madrid-domicile-2026' },
@@ -152,7 +159,8 @@ window.PRODUITS = [
   { img: 'enfant-bresil', pays: 'Brésil', version: 'Ensemble enfant', region: 'enfants', cat: 'enfant', prix: 30, photo: 1, video: 0, adulte: 'domicile-bresil' },
   { img: 'enfant-portugal', pays: 'Portugal', version: 'Ensemble enfant', region: 'enfants', cat: 'enfant', prix: 30, photo: 1, adulte: 'exterieur-portugal' },
   { img: 'enfant-espagne', pays: 'Espagne', version: 'Ensemble enfant', region: 'enfants', cat: 'enfant', prix: 30, photo: 1, video: 0, adulte: 'domicile-espagne' },
-  { img: 'enfant-france', pays: 'France', version: 'Ensemble enfant', region: 'enfants', cat: 'enfant', prix: 30, photo: 1, video: 0, adulte: 'domicile-france-manche-longue' },
+  { img: 'enfant-espagne-exterieur-yamal', pays: 'Espagne', version: 'Ensemble enfant extérieur Lamine Yamal 19', region: 'enfants', cat: 'enfant', prix: 30, photo: 1, floque: 1, adulte: 'exterieur-espagne', desc: "L'ensemble extérieur blanc et bordeaux de l'Espagne, déjà floqué LAMINE YAMAL 19, avec le short bordeaux." },
+  { img: 'enfant-france', pays: 'France', version: 'Ensemble enfant', region: 'enfants', cat: 'enfant', prix: 30, photo: 2, desc: "L'ensemble domicile bleu des Bleus avec le short blanc, floqué MBAPPÉ 10.", adulte: 'domicile-france-manche-longue' },
 ];
 
 // Disponibles en boutique mais sans photo sur le site pour l'instant.
